@@ -1,0 +1,132 @@
+// Acme Billing events — source of truth for generated Python stubs.
+// Regenerate: make codegen (do not edit generated output by hand).
+
+syntax = "proto3";
+
+package acme.billing.v1;
+
+option py_generic_services = true;
+
+message Money {
+  int64 amount_cents = 1;
+  string currency = 2;
+}
+
+message InvoiceCreated {
+  string invoice_id = 1;
+  string tenant_id = 2;
+  Money total = 3;
+  int64 created_at_unix = 4;
+}
+
+message InvoiceUpdated {
+  string invoice_id = 1;
+  string tenant_id = 2;
+  string status = 3;
+}
+
+message LedgerEntryPosted {
+  string entry_id = 1;
+  string invoice_id = 2;
+  string tenant_id = 3;
+  Money amount = 4;
+}
+
+message UsageRecorded {
+  string event_id = 1;
+  string tenant_id = 2;
+  string metric = 3;
+  int64 quantity = 4;
+}
+
+message NotificationRequested {
+  string notification_id = 1;
+  string tenant_id = 2;
+  string channel = 3;
+  string template_id = 4;
+}
+
+message PaymentAttempted {
+  string payment_id = 1;
+  string invoice_id = 2;
+  string tenant_id = 3;
+  string provider = 4;
+}
+
+message PaymentSettled {
+  string payment_id = 1;
+  string invoice_id = 2;
+  string tenant_id = 3;
+}
+
+message RefundIssued {
+  string refund_id = 1;
+  string invoice_id = 2;
+  string tenant_id = 3;
+  Money amount = 4;
+}
+
+message SubscriptionStarted {
+  string subscription_id = 1;
+  string tenant_id = 2;
+  string plan_id = 3;
+}
+
+message SubscriptionRenewed {
+  string subscription_id = 1;
+  string tenant_id = 2;
+  int64 period_end_unix = 3;
+}
+
+message CreditApplied {
+  string credit_id = 1;
+  string tenant_id = 2;
+  Money amount = 3;
+}
+
+message TaxComputed {
+  string invoice_id = 1;
+  string tenant_id = 2;
+  Money tax_amount = 3;
+  string jurisdiction = 4;
+}
+
+message DunningScheduled {
+  string invoice_id = 1;
+  string tenant_id = 2;
+  int32 attempt = 3;
+}
+
+message WebhookDispatched {
+  string webhook_id = 1;
+  string tenant_id = 2;
+  string url = 3;
+  int32 status_code = 4;
+}
+
+message AuditLogEntry {
+  string entry_id = 1;
+  string actor = 2;
+  string action = 3;
+  string resource_type = 4;
+  string resource_id = 5;
+  int64 timestamp_unix = 6;
+}
+
+message FeatureFlagEvaluated {
+  string flag_key = 1;
+  string tenant_id = 2;
+  bool enabled = 3;
+}
+
+message BatchExportRequested {
+  string export_id = 1;
+  string tenant_id = 2;
+  string format = 3;
+}
+
+message BatchExportCompleted {
+  string export_id = 1;
+  string tenant_id = 2;
+  string artifact_url = 3;
+}

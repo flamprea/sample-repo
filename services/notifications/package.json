@@ -1,0 +1,19 @@
+{
+  "name": "@acme/notifications",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node dist/index.js",
+    "build": "tsc",
+    "test": "node --test tests/health.test.js",
+    "lint": "echo lint ok"
+  },
+  "dependencies": {
+    "@acme/ts-common": "workspace:*",
+    "express": "^4.19.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "typescript": "^5.4.0"
+  }
+}

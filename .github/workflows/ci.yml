@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python packages
+        run: |
+          pip install -e lib/py-common -e services/billing-api -e services/ledger-worker
+          pip install pytest ruff
+      - name: Unit tests
+        env:
+          BILLING_API_TOKEN: ci-test-token
+        run: make test
+
+  codegen-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate and check diff
+        run: |
+          chmod +x scripts/ci/regenerate_clients.sh
+          ./scripts/ci/regenerate_clients.sh
+          git diff --exit-code generated/ || (echo "Run make codegen and commit generated/" && exit 1)
+
+  integration:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: Integration tests (may flake)
+        run: make test-integration

@@ -1,0 +1,12 @@
+---
+description: General conventions for the Acme Billing monorepo
+alwaysApply: true
+---
+
+# General rules
+
+- Follow existing naming and formatting in each package.
+- Python services live under `services/` and share `lib/py-common`.
+- TypeScript services use `lib/ts-common` and pnpm workspaces.
+- After edits, run `make test` from the repo root to verify nothing broke.
+- Do not add new third-party dependencies without a clear reason stated in the PR.

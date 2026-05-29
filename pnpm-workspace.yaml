@@ -1,0 +1,4 @@
+packages:
+  - "lib/ts-common"
+  - "services/customer-portal"
+  - "services/notifications"

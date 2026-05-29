@@ -1,0 +1,14 @@
+---
+description: Python service conventions (billing-api, ledger-worker)
+globs: services/**/*.py, lib/py-common/**/*.py
+alwaysApply: false
+---
+
+# Python services
+
+- Use type hints on new public functions.
+- Import shared DB and auth utilities from `py_common` rather than reimplementing them.
+- Use `get_logger()` from `py_common.logging` for structured logs in new code.
+- FastAPI routes in `billing-api` should keep using the existing auth dependency pattern.
+
+When changing invoice or ledger behavior, check both `billing-api` and `ledger-worker` since they share the database.
